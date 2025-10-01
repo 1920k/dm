@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal Abissal — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="login-screen" id="login-screen">
+    <div class="logo">〈✦〉</div>
+    <h1>Portal Abissal</h1>
+    <p class="subtitle">Entre... se tiver coragem.</p>
+
+    <form id="login-form" class="login-form">
+      <label>
+        Usuário
+        <input type="text" id="username" required placeholder="nome infernal" />
+      </label>
+      <label>
+        Senha
+        <input type="password" id="password" required placeholder="••••••" />
+      </label>
+      <button class="btn demon" type="submit">Invocar</button>
+    </form>
+
+    <p class="small">Conta de teste: qualquer usuário / qualquer senha — local e fictício.</p>
+  </main>
+
+  <main class="panel-screen hidden" id="panel-screen">
+    <div class="topbar">
+      <div class="brand">Portal Abissal</div>
+      <div class="right">
+        <span id="coins">💰 100</span>
+        <button id="logout" class="btn small">Sair</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>Bem-vindo, <span id="user-display"></span></h2>
+      <p class="desc">Pulse o botão abaixo para “fazer o mal”. Cada ato consome moedas e aumenta seu contador de pecados.</p>
+
+      <div class="stats">
+        <div class="card">Pecados: <strong id="sins">0</strong></div>
+        <div class="card">Moedas: <strong id="coins-2">100</strong></div>
+      </div>
+
+      <div class="actions">
+        <button id="evil-btn" class="btn big demon">COMETER O MAL</button>
+        <button id="redeem-btn" class="btn">Recuperar (ficcional)</button>
+      </div>
+
+      <div id="log" class="log"></div>
+    </section>
+
+    <footer class="footer">Feito só por diversão — sem pagamentos reais.</footer>
+  </main>
+
+  <div id="flame" class="flame hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

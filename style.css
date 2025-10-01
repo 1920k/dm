@@ -1,0 +1,116 @@
+:root{
+  --bg:#0b0b0b;
+  --panel:#121212;
+  --accent:#b71c1c;
+  --accent-2:#ff3b3b;
+  --text:#e8e6e6;
+  --muted:#9a9a9a;
+  --glass: rgba(255,255,255,0.03);
+  --danger: #ff5722;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 10% 20%, rgba(183,28,28,0.08), transparent 10%),
+    radial-gradient(1000px 500px at 90% 80%, rgba(255,59,59,0.03), transparent 10%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+/* Login */
+.login-screen{
+  width:360px;
+  padding:28px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border:1px solid rgba(255,255,255,0.03);
+  border-radius:12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+  text-align:center;
+}
+.logo{
+  font-size:44px;
+  color:var(--accent);
+  text-shadow: 0 0 18px rgba(183,28,28,0.7);
+}
+h1{margin:.4rem 0 0; font-size:22px; letter-spacing:1px}
+.subtitle{color:var(--muted); margin:6px 0 18px}
+
+.login-form{display:flex;flex-direction:column; gap:12px; align-items:stretch}
+.login-form label{display:flex;flex-direction:column; text-align:left; font-size:13px; color:var(--muted)}
+.login-form input{
+  margin-top:6px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.03);
+  background:var(--glass);
+  color:var(--text);
+}
+
+.btn{
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  color:var(--text);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.small{padding:6px 8px; font-size:13px}
+.btn.big{padding:14px 18px; font-size:16px}
+
+/* Demon style */
+.btn.demon{
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 30px rgba(183,28,28,0.28), inset 0 -3px 15px rgba(0,0,0,0.2);
+  color:white;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* Panel */
+.hidden{display:none}
+.panel-screen{width:960px; max-width:96%; background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.65)); border-radius:12px; padding:0}
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 20px; border-bottom:1px solid rgba(255,255,255,0.02);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+.brand{font-weight:700; color:var(--accent)}
+.right{display:flex; gap:12px; align-items:center}
+.panel{padding:28px}
+.desc{color:var(--muted)}
+.stats{display:flex; gap:12px; margin:16px 0 20px}
+.card{background:rgba(255,255,255,0.02); padding:12px 16px; border-radius:10px; min-width:120px; text-align:center}
+.actions{display:flex; gap:12px; align-items:center}
+.log{margin-top:18px; background:rgba(0,0,0,0.45); padding:12px; border-radius:8px; min-height:80px; color:var(--muted); font-size:14px; overflow:auto}
+
+/* flame overlay */
+.flame{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:420px; height:420px; pointer-events:none; opacity:.06;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,80,80,0.6), transparent 20%),
+    radial-gradient(circle at 30% 70%, rgba(255,0,0,0.35), transparent 15%),
+    radial-gradient(circle at 70% 70%, rgba(255,140,0,0.25), transparent 10%);
+  filter:blur(30px) saturate(140%);
+}
+.flame.show{opacity:0.24; transition:opacity .4s ease}
+
+/* Footer */
+.footer{padding:14px; color:var(--muted); text-align:center; border-top:1px solid rgba(255,255,255,0.02)}
+
+@media (max-width:640px){
+  .login-screen{width:92%}
+  .panel-screen{padding:0}
+}
